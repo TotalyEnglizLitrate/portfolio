@@ -2,3 +2,4 @@ fonts/
 _site/
 *.pdf
 .wrangler/
+build/

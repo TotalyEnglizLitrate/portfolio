@@ -10,8 +10,12 @@
   "https://github.com/TotalyEnglizLitrate",
 )[github.com/TotalyEnglizLitrate]
 
+#let leetcode = link(
+  "https://leetcode.com/u/TotalyEnglizLitrate/",
+)[leetcode.com/u/TotalyEnglizLitrate]
+
 #let website = link("https://engliz.dev")[engliz.dev]
 
 // Shared by the resume and the home page. `website` is not in this list: the
 // PDF resume header adds it on its own (see layout-pdf.typ).
-#let contacts = (phone, email, linkedin, github)
+#let contacts = (phone, email, linkedin, github, leetcode)

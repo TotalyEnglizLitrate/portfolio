@@ -39,6 +39,11 @@
 }
 
 #let items(..xs) = list(..xs.pos())
+// Flush variant for the bullets that follow the club entries: a small left
+// padding instead of the browser's full list indent (mirrors the PDF layout).
+#let items-flush(..xs) = html.elem("ul", attrs: (style: "padding-left: 1.25em;"), {
+  for x in xs.pos() { html.elem("li", x) }
+})
 #let sublist(..xs) = list(..xs.pos())
 #let note(top: 0pt, body) = body
 
@@ -48,6 +53,7 @@
   subheading: subheading,
   projheading: projheading,
   items: items,
+  items-flush: items-flush,
   sublist: sublist,
   note: note,
   gap: gap,

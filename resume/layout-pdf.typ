@@ -6,10 +6,10 @@
 
 /// Page-level rules, applied with `#show: setup`.
 #let setup(body) = {
-  set page(paper: "us-letter", margin: (x: 0.5in, top: 0.5in, bottom: 0.4in))
+  set page(paper: "us-letter", margin: (x: 0.2in, top: 0.2in, bottom: 0.2in))
   set text(
     font: f9,
-    size: 9pt,
+    size: 8pt,
     lang: "en",
     ligatures: true,
     top-edge: 7.7pt,
@@ -21,7 +21,7 @@
   body
 }
 
-#let sm = 8pt
+#let sm = 7pt
 #let ind = 10.8pt
 #let LaTeX = {
   [L]
@@ -44,11 +44,11 @@
 )
 
 #let section(title, before: 0pt) = {
-  v(before)
+  v(before * 0.5)
   block(width: 100%, {
     text(
       font: ("Latin Modern Roman Caps", "New Computer Modern"),
-      size: 10pt,
+      size: 9pt,
       top-edge: 8.4pt,
       bottom-edge: -3.6pt,
       title,
@@ -75,7 +75,7 @@
 
 #let projheading(a, b, c, d) = block(
   width: 100%,
-  inset: (left: ind, right: 5.2pt, top: 4.25pt, bottom: 0.5pt),
+  inset: (left: ind, right: 5.2pt, top: 2.5pt, bottom: 0.5pt),
   {
     grid(
       columns: (1fr, auto),
@@ -88,6 +88,14 @@
 )
 
 #let items(..xs) = block(inset: (left: ind), {
+  set text(font: f8, size: sm, top-edge: 6.3pt, bottom-edge: -2.7pt)
+  list(..xs.pos())
+  v(0pt)
+})
+
+// Same as items, but flush with the section rule (no left inset): used where a
+// section's bullets would otherwise float away from the left edge.
+#let items-flush(..xs) = block(inset: (left: 0pt), {
   set text(font: f8, size: sm, top-edge: 6.3pt, bottom-edge: -2.7pt)
   list(..xs.pos())
   v(0pt)
@@ -108,7 +116,7 @@
 #let header(name, contacts) = align(center)[
   #text(
     font: ("Latin Modern Roman 12", "New Computer Modern"),
-    size: 17pt,
+    size: 16pt,
     top-edge: 11.9pt,
     bottom-edge: -5.1pt,
     weight: "bold",
@@ -122,6 +130,7 @@
   subheading: subheading,
   projheading: projheading,
   items: items,
+  items-flush: items-flush,
   sublist: sublist,
   note: note,
   gap: gap,

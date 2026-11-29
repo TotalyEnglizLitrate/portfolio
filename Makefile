@@ -6,6 +6,10 @@ TYP_FILES := $(shell find content -name '*.typ' -not -path '*/_*')
 # and summary from its index.typ, so rebuild it when any of them change.
 _site/cool-stuff/index.html: content/cool-stuff/_pages.typ $(wildcard content/cool-stuff/*/index.typ)
 
+# The resume page renders resume/*.typ and the shared icon code, so rebuild it
+# when any of them change.
+_site/resume/index.html: $(wildcard resume/*.typ) link-icons.typ config.typ
+
 # Generate corresponding HTML file paths in _site/
 HTML_FILES := $(patsubst content/%.typ,_site/%.html,$(TYP_FILES))
 
@@ -83,10 +87,28 @@ fonts/%.otf:
 
 fonts: $(FONT_FILES)
 
-# Build the one-page resume PDF into the site assets
-resume: $(FONT_FILES)
-	@mkdir -p _site/assets
-	typst compile --font-path fonts resume/resume.typ _site/assets/resume.pdf
+# Build the one-page resume PDFs into build/resumes/ (gitignored). Only
+# resume.pdf (plain-language version with link icons) is copied into the site;
+# the others (no icons, tech, tech without icons) are for sending out directly.
+RESUME_DIR := build/resumes
+RESUME_PDFS := resume resume-no-icons resume-tech resume-tech-no-icons
+RESUME_SRC := $(wildcard resume/*.typ) link-icons.typ
+
+define resume_rule
+$(RESUME_DIR)/$(1).pdf: $$(RESUME_SRC) $$(FONT_FILES)
+	@mkdir -p $$(@D)
+	typst compile --root . --font-path fonts --input variant=$(2) --input icons=$(3) resume/resume.typ $$@
+endef
+$(eval $(call resume_rule,resume,non-tech,true))
+$(eval $(call resume_rule,resume-no-icons,non-tech,false))
+$(eval $(call resume_rule,resume-tech,tech,true))
+$(eval $(call resume_rule,resume-tech-no-icons,tech,false))
+
+_site/assets/resume.pdf: $(RESUME_DIR)/resume.pdf
+	@mkdir -p $(@D)
+	@cp $< $@
+
+resume: $(addprefix $(RESUME_DIR)/,$(addsuffix .pdf,$(RESUME_PDFS))) _site/assets/resume.pdf
 
 # Rebuild the link-preview image (static/og.png) from scripts/og.typ. The PNG is
 # committed, so the normal build doesn't need this; run it after editing the source.
@@ -95,6 +117,6 @@ og:
 
 # A clean rule to remove generated files
 clean:
-	rm -rf _site/*
+	rm -rf _site/* build
 
 .PHONY: html clean assets resume fonts og
