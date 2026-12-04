@@ -45,6 +45,7 @@ You can find more at the #link("https://github.com/nix-community/awesome-nix")[A
 - #link("https://github.com/noctalia-dev/noctalia")[Noctalia]: the desktop shell I run on top of niri, and one I contribute to.
 - #link("https://gitlab.freedesktop.org/rncbc/qpwgraph")[qpwgraph]: a graph view of everything PipeWire is routing. Drag cables between apps and devices to decide where each sound goes. Extremely handy for connecting multiple devices to the same audio source.
 - #link("https://sr.ht/~emersion/kanshi/")[kanshi]: automatic display layouts for Wayland. I define profiles, such as docked with the laptop screen off or the external monitor extended to the right, and it applies the matching one whenever I plug in or unplug a monitor.
+- #link("https://zapfast.rocks")[ZapFast]: a native, open-source WhatsApp client for Linux, macOS and Windows, written in Rust with no browser engine inside. It isn't 100% perfect, but apart from a few rough edges it's pretty much there, and definitely usable day to day. It's unofficial, with no affiliation to WhatsApp or Meta.
 
 == Websites
 
