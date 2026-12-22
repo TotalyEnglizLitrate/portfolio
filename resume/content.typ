@@ -86,16 +86,17 @@
       [*Built a serverless backend*: Vercel functions and Supabase, with row-level security so users can only access their own data],
     )
     #projheading(
-      [*Merklin* #bar #emph[Python, FastAPI, Merkle trees, cryptography, Firestore]],
-      [#link("https://github.com/TotalyEnglizLitrate/merklin")[GitHub]],
+      [*Chennai Two* #bar #emph[Kotlin, Jetpack Compose, TypeScript, Ktor, MapLibre, Nix]],
+      [#link("https://github.com/TotalyEnglizLitrate/chennai_two")[GitHub] #bar #link("https://chennai2.engliz.dev")[Site]],
       [Designer/Developer],
-      [Dec. 2025 -- Jan. 2026],
+      [Dec. 2026 -- Present],
     )
     #items(
-      [*Built tamper-evident logging*: log tampering often goes unnoticed, so a from-scratch Merkle-tree library and signed logs make any edit detectable and attributable (non-repudiation)],
-      [Client package with live websocket log transport, key management for signing, and a CLI to verify and retrieve logs],
-      [Server package with a challenge generator/verifier to audit stored logs, email alerts on tampering, and authentication],
+      [*Reverse-engineered a React Native transit app's private API*: intercepted its traffic with mitmproxy, decompiled the app (jadx, Hermes) and extracted endpoints from its JS bundle, then merged both into a recovered OpenAPI spec],
+      [*Analysed third-party SDK hardening*: decompiled a ticketing SDK and its native library to map its integrity checks, XOR signing and AES token scheme; train booking needs an issued credential, so it is documented, not bypassed],
+      [*Shipped web and Android clients with*: live bus tracking, route search, bus + metro booking, QR tickets, offline maps; encrypted sessions, `FLAG_SECURE` QR codes],
     )
+
 
     // ---------------- skills ----------------
     #section(before: 5.5pt)[Technical Skills]

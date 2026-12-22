@@ -86,16 +86,17 @@
       [*Built a serverless backend*: Vercel and Supabase, with database-level rules so users can only access their own data],
     )
     #projheading(
-      [*Merklin* #bar #emph[Python, FastAPI, Merkle trees, cryptography, Firestore]],
-      [#link("https://github.com/TotalyEnglizLitrate/merklin")[GitHub]],
+      [*Chennai Two* #bar #emph[Kotlin, Jetpack Compose, TypeScript, Ktor, MapLibre, Nix]],
+      [#link("https://github.com/TotalyEnglizLitrate/chennai_two")[GitHub] #bar #link("https://chennai2.engliz.dev")[Site]],
       [Designer/Developer],
-      [Dec. 2025 -- Jan. 2026],
+      [Dec. 2026 -- Present],
     )
     #items(
-      [*Built tamper-evident logs*: tampering often goes unnoticed, so a custom Merkle-tree library detects alterations, and digital signatures mean authors can't deny their logs],
-      [Client package with live log sending, key management for signing, and a command-line tool for checking and retrieving logs],
-      [Server package that audits stored logs for authenticity, emails alerts when tampering is found, and handles logins],
+      [*Reverse-engineered a transit app's private server interface*: recorded its network traffic and took the app apart to write a full specification of the server],
+      [*Analysed a third-party component's defences*: mapped the ticketing component's anti-tampering checks; train booking needs an official credential, so it's not bypassed],
+      [*Built web and Android apps with*: live bus tracking, route search, bus and metro booking, QR tickets, offline maps; encrypted logins, screenshot-proof QR codes],
     )
+
 
     // ---------------- skills ----------------
     #section(before: 5.5pt)[Technical Skills]
